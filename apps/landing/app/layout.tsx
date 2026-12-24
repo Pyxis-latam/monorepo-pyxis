@@ -22,21 +22,21 @@ const mono = Geist_Mono({
 });
 
 const description =
-  "Pyxis Labs recompone empresas medianas: procesos, equipo comercial e integraciones con el ERP que ya tienen. Pyxis Ventures construye empresas que operan sin personas. Hermes, distribuidora de insumos de oficina, es la primera.";
+  "Pyxis hace Tu Parrilla: subes lo que grabaste, te devolvemos los videos editados y los programas en Instagram, Facebook, TikTok, YouTube y Threads desde un solo lugar. También hacemos software a medida para empresas.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.pyxis-latam.cl"),
-  title: "Pyxis — Empresas que rinden más con las mismas personas. O con ninguna.",
+  title: "Pyxis — Hacemos Tu Parrilla",
   description,
   openGraph: {
-    title: "Pyxis — Empresas que rinden más con las mismas personas. O con ninguna.",
+    title: "Pyxis — Hacemos Tu Parrilla",
     description,
     type: "website",
     locale: "es_ES",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pyxis — Empresas que rinden más con las mismas personas. O con ninguna.",
+    title: "Pyxis — Hacemos Tu Parrilla",
     description,
   },
 };

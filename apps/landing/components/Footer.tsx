@@ -9,8 +9,8 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   const links = [
+    { href: "#top", label: t.nav.parrilla },
     { href: "#labs", label: t.nav.labs },
-    { href: "#ventures", label: t.nav.ventures },
     { href: "#team", label: t.nav.team },
   ];
 

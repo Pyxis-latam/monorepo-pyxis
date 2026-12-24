@@ -10,26 +10,27 @@ function renderHero() {
   );
 }
 
-it("renders the Spanish headline with the closing phrase accented", () => {
+it("renders the Spanish headline with the product accented", () => {
   renderHero();
-  expect(screen.getByText("O con ninguna.")).toBeInTheDocument();
+  expect(screen.getByText("Tu Parrilla.")).toBeInTheDocument();
 });
 
-it("leads with the calendar CTA naming the founder", () => {
+it("sends the visitor to Tu Parrilla and says it is by invitation", () => {
   renderHero();
-  expect(screen.getByRole("link", { name: /agenda 30 min con vicente/i })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Conocer Tu Parrilla" })).toHaveAttribute(
     "href",
-    expect.stringContaining("cal.com/vicente-pareja")
+    "https://tu-parrilla.cl"
   );
+  expect(screen.getByText("Hoy se entra con invitación.")).toBeInTheDocument();
 });
 
-it("names both divisions above the headline instead of repeating the wordmark", () => {
+it("does not repeat the wordmark above the headline", () => {
   renderHero();
-  expect(screen.getByText("Labs y Ventures")).toBeInTheDocument();
+  expect(screen.getByText("Pyxis Ventures")).toBeInTheDocument();
   expect(screen.queryByText("PYXIS")).not.toBeInTheDocument();
 });
 
-it("offers a scroll cue that points to the first section", () => {
+it("offers a scroll cue that points to the next section", () => {
   renderHero();
-  expect(screen.getByRole("link", { name: /bajar/i })).toHaveAttribute("href", "#divisions");
+  expect(screen.getByRole("link", { name: /bajar/i })).toHaveAttribute("href", "#labs");
 });

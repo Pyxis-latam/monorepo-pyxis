@@ -13,8 +13,8 @@ function renderHeader() {
 describe("Header", () => {
   it("renders nav items in Spanish by default", () => {
     renderHeader();
+    expect(screen.getByText("Tu Parrilla")).toBeInTheDocument();
     expect(screen.getByText("Pyxis Labs")).toBeInTheDocument();
-    expect(screen.getByText("Pyxis Ventures")).toBeInTheDocument();
   });
 
   it("shows a solid background and compresses after scrolling", () => {
@@ -54,16 +54,16 @@ describe("Header active section", () => {
     }
     Object.defineProperty(window, "IntersectionObserver", { writable: true, value: IO });
 
-    const ventures = document.createElement("section");
-    ventures.id = "ventures";
-    document.body.appendChild(ventures);
+    const labs = document.createElement("section");
+    labs.id = "labs";
+    document.body.appendChild(labs);
 
     renderHeader();
-    const link = screen.getByText("Pyxis Ventures");
+    const link = screen.getByText("Pyxis Labs");
     expect(link).not.toHaveAttribute("aria-current");
 
-    act(() => callback?.([{ isIntersecting: true, target: ventures, intersectionRatio: 0.6 }]));
+    act(() => callback?.([{ isIntersecting: true, target: labs, intersectionRatio: 0.6 }]));
     expect(link).toHaveAttribute("aria-current", "true");
-    ventures.remove();
+    labs.remove();
   });
 });

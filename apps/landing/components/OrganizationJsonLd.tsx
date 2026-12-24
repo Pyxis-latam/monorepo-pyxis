@@ -8,7 +8,7 @@ const organization = {
   logo: `${SITE}/icon`,
   email: "equipo@pyxis-latam.cl",
   description:
-    "Pyxis Labs recompone empresas medianas: procesos, equipo comercial e integraciones con el ERP que ya tienen. Pyxis Ventures construye empresas que operan sin personas. Hermes, distribuidora de insumos de oficina, es la primera.",
+    "Pyxis hace Tu Parrilla: subes lo que grabaste, te devolvemos los videos editados y los programas en Instagram, Facebook, TikTok, YouTube y Threads desde un solo lugar. También hacemos software a medida para empresas.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Santiago",
@@ -20,12 +20,6 @@ const organization = {
       name: "Vicente Pareja",
       jobTitle: "Chief Executive Officer",
       sameAs: "https://www.linkedin.com/in/vicentepareja/",
-    },
-    {
-      "@type": "Person",
-      name: "Felipe Carvallo Lancellotti",
-      jobTitle: "Chief Deployment Officer",
-      sameAs: "https://www.linkedin.com/in/felipe-carvallo-lancellotti-228615276/",
     },
   ],
   subOrganization: [
