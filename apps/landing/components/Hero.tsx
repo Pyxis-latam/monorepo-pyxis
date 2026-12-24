@@ -4,8 +4,10 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { PyxisCompass } from "./PyxisCompass";
-import { ScheduleButton } from "./ui/ScheduleButton";
+import { ExternalButton } from "./ui/ExternalButton";
 import { Emphasis } from "./ui/Emphasis";
+
+const PARRILLA_URL = "https://tu-parrilla.cl";
 
 export function Hero() {
   const { t } = useLanguage();
@@ -88,15 +90,15 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.7, ease: "easeOut" }}
         >
-          <ScheduleButton label={t.cta.schedule} />
+          <ExternalButton href={PARRILLA_URL} label={t.hero.cta} />
           <span className="font-mono-label text-[11px] tracking-[0.14em] text-pyxis-fg/45">
-            {t.cta.scheduleHint}
+            {t.hero.hint}
           </span>
         </motion.div>
       </motion.div>
 
       <a
-        href="#divisions"
+        href="#labs"
         aria-label={t.hero.scrollCue}
         className="absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-pyxis-fg/45 transition-colors hover:text-pyxis-accent md:[@media(min-height:880px)]:flex"
       >

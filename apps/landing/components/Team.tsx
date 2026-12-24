@@ -24,7 +24,7 @@ export function Team() {
         <p className="mt-5 text-sm text-pyxis-fg/50">{t.team.expandHint}</p>
       </RevealOnScroll>
 
-      <div className="mt-14 grid items-start gap-5 md:grid-cols-2">
+      <div className="mt-14 grid max-w-2xl items-start gap-5">
         {t.team.members.map((member, index) => {
           const isOpen = openIndex === index;
           const panelId = `member-panel-${index}`;

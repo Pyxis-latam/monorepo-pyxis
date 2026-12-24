@@ -14,7 +14,7 @@ export function LabsCase() {
 
   return (
     <RevealOnScroll>
-      <article className="mt-24 rounded-[22px] border border-pyxis-line bg-pyxis-panel/70 p-8 sm:p-10 md:p-12">
+      <article className="mt-16 rounded-[22px] border border-pyxis-line bg-pyxis-panel/70 p-8 sm:p-10 md:p-12">
         <div className="grid gap-10 md:grid-cols-[1fr_1fr] md:gap-16">
           <div>
             <p className="flex items-center gap-3 font-mono-label text-[11px] uppercase tracking-[0.2em] text-pyxis-accent">

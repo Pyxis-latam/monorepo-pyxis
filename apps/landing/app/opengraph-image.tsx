@@ -55,10 +55,10 @@ export default function OpengraphImage() {
             color: "#F2F1EE",
           }}
         >
-          Empresas que rinden más con las mismas personas. O con ninguna.
+          Hacemos Tu Parrilla. Subes lo que grabaste y te devolvemos los videos editados.
         </div>
         <div style={{ marginTop: 26, fontSize: 24, color: "#D9A54D" }}>
-          Pyxis Labs · Pyxis Ventures · Santiago, Chile
+          Tu Parrilla · Pyxis Labs · Santiago, Chile
         </div>
       </div>
     ),

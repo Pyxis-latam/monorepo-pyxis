@@ -7,7 +7,7 @@ function Probe() {
   return (
     <div>
       <span data-testid="lang">{lang}</span>
-      <span data-testid="headline">{t.hero.headlineEmphasis}</span>
+      <span data-testid="headline">{t.hero.headlinePre}</span>
       <button onClick={toggleLang}>toggle</button>
     </div>
   );
@@ -21,7 +21,7 @@ describe("LanguageContext", () => {
       </LanguageProvider>
     );
     expect(screen.getByTestId("lang")).toHaveTextContent("es");
-    expect(screen.getByTestId("headline")).toHaveTextContent("O con ninguna.");
+    expect(screen.getByTestId("headline")).toHaveTextContent("Hacemos");
   });
 
   it("toggles to English and back", async () => {
@@ -35,7 +35,7 @@ describe("LanguageContext", () => {
     await user.click(screen.getByText("toggle"));
     expect(screen.getByTestId("lang")).toHaveTextContent("en");
     expect(screen.getByTestId("headline")).toHaveTextContent(
-      "Or with none."
+      "We make"
     );
 
     await user.click(screen.getByText("toggle"));

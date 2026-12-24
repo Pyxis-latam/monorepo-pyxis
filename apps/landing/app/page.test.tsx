@@ -6,75 +6,60 @@ import Home from "./page";
 // The language choice persists in localStorage; keep tests independent.
 beforeEach(() => window.localStorage.clear());
 
-it("renders every section of the landing page", () => {
-  render(
+function renderHome() {
+  return render(
     <LanguageProvider>
       <Home />
     </LanguageProvider>
   );
+}
 
+it("renders every section of the landing page", () => {
+  renderHome();
   expect(screen.getAllByText("PYXIS").length).toBeGreaterThan(0);
   expect(screen.getByTestId("particle-field")).toBeInTheDocument();
-  expect(screen.getByText("O con ninguna.")).toBeInTheDocument();
-  expect(screen.getByRole("heading", { level: 3, name: "Pyxis Labs" })).toBeInTheDocument();
-  expect(screen.getByText("más potente")).toBeInTheDocument();
-  expect(screen.getByText("Zero Man Wholesaler")).toBeInTheDocument();
-  expect(screen.getByText("Distribuidora B2B de 100 personas")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Hacemos Tu Parrilla.");
+  expect(screen.getByText("a medida")).toBeInTheDocument();
+  expect(screen.getByText("Distribuidora B2B de insumos de oficina")).toBeInTheDocument();
   expect(screen.getByText("Vicente Pareja")).toBeInTheDocument();
+});
+
+it("puts Tu Parrilla before Labs, and Labs before the team", () => {
+  const { container } = renderHome();
+  const ids = Array.from(container.querySelectorAll("main section[id]")).map((s) => s.id);
+  expect(ids).toEqual(["top", "labs", "team"]);
 });
 
 it("switches the whole page to English when the language toggle is clicked", async () => {
   const user = userEvent.setup();
-  render(
-    <LanguageProvider>
-      <Home />
-    </LanguageProvider>
-  );
+  renderHome();
 
-  const toggles = screen.getAllByRole("button", { name: /toggle language/i });
-  await user.click(toggles[0]);
+  await user.click(screen.getAllByRole("button", { name: /toggle language/i })[0]);
 
-  expect(screen.getByText("Or with none.")).toBeInTheDocument();
-  expect(screen.getByText("more powerful")).toBeInTheDocument();
-  expect(screen.getByText("Furniture and construction")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("We make Tu Parrilla.");
+  expect(screen.getByText("Currently by invitation only.")).toBeInTheDocument();
+  expect(screen.getByText("B2B office-supplies distributor")).toBeInTheDocument();
 });
 
 it("wires every header nav link to a real section id on the page", () => {
-  const { container } = render(
-    <LanguageProvider>
-      <Home />
-    </LanguageProvider>
-  );
-
-  for (const href of ["#labs", "#ventures", "#team"]) {
-    expect(container.querySelector(`a[href="${href}"]`)).not.toBeNull();
+  const { container } = renderHome();
+  for (const href of ["#top", "#labs", "#team"]) {
+    expect(container.querySelector(`header nav a[href="${href}"]`)).not.toBeNull();
     expect(container.querySelector(href)).not.toBeNull();
   }
 });
 
-it("places the globe expansion map inside the Ventures narrative, after the Hermes intro", () => {
-  const { container } = render(
-    <LanguageProvider>
-      <Home />
-    </LanguageProvider>
-  );
-  const ventures = container.querySelector("#ventures");
-  const globe = container.querySelector("#expansion");
-  expect(ventures).not.toBeNull();
-  expect(globe).not.toBeNull();
-  expect(
-    ventures!.compareDocumentPosition(globe!) & Node.DOCUMENT_POSITION_FOLLOWING
-  ).toBeTruthy();
+it("no longer mentions Hermes, in either language", async () => {
+  const user = userEvent.setup();
+  const { container } = renderHome();
+  expect(container).not.toHaveTextContent(/hermes/i);
+  await user.click(screen.getAllByRole("button", { name: /toggle language/i })[0]);
+  expect(container).not.toHaveTextContent(/hermes/i);
 });
 
 it("opens the contact panel when the header CTA is pressed instead of relying on mailto alone", () => {
-  render(
-    <LanguageProvider>
-      <Home />
-    </LanguageProvider>
-  );
+  renderHome();
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  const ctas = screen.getAllByRole("link", { name: "Hablemos" });
-  fireEvent.click(ctas[0]);
+  fireEvent.click(screen.getAllByRole("link", { name: "Hablemos" })[0]);
   expect(screen.getByRole("dialog")).toBeInTheDocument();
 });
