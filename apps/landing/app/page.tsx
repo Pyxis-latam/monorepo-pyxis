@@ -2,7 +2,8 @@ import { ContactProvider } from "@/lib/contact/ContactContext";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { Labs } from "@/components/Labs";
+import { HowItWorks } from "@/components/HowItWorks";
+import { Plans } from "@/components/Plans";
 import { Team } from "@/components/Team";
 import { Footer } from "@/components/Footer";
 import { ContactDialog } from "@/components/ContactDialog";
@@ -18,7 +19,9 @@ export default function Home() {
       <main>
         <Hero />
         <Hairline />
-        <Labs />
+        <HowItWorks />
+        <Hairline />
+        <Plans />
         <Hairline />
         <Team />
       </main>

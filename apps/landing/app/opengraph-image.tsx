@@ -58,7 +58,7 @@ export default function OpengraphImage() {
           Hacemos Tu Parrilla. Subes lo que grabaste y te devolvemos los videos editados.
         </div>
         <div style={{ marginTop: 26, fontSize: 24, color: "#D9A54D" }}>
-          Tu Parrilla · Pyxis Labs · Santiago, Chile
+          tu-parrilla.cl · Santiago, Chile
         </div>
       </div>
     ),
