@@ -15,22 +15,22 @@ it("renders the Spanish headline with the product accented", () => {
   expect(screen.getByText("Tu Parrilla.")).toBeInTheDocument();
 });
 
-it("sends the visitor to Tu Parrilla and says it is by invitation", () => {
+it("sends the visitor to Tu Parrilla and says how to get in", () => {
   renderHero();
-  expect(screen.getByRole("link", { name: "Conocer Tu Parrilla" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Crear mi cuenta" })).toHaveAttribute(
     "href",
     "https://tu-parrilla.cl"
   );
-  expect(screen.getByText("Hoy se entra con invitación.")).toBeInTheDocument();
+  expect(screen.getByText(/Partes gratis/)).toBeInTheDocument();
 });
 
 it("does not repeat the wordmark above the headline", () => {
   renderHero();
-  expect(screen.getByText("Pyxis Ventures")).toBeInTheDocument();
+  expect(screen.getByText("El producto de Pyxis")).toBeInTheDocument();
   expect(screen.queryByText("PYXIS")).not.toBeInTheDocument();
 });
 
 it("offers a scroll cue that points to the next section", () => {
   renderHero();
-  expect(screen.getByRole("link", { name: /bajar/i })).toHaveAttribute("href", "#labs");
+  expect(screen.getByRole("link", { name: /bajar/i })).toHaveAttribute("href", "#how");
 });

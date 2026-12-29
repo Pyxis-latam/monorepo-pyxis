@@ -8,7 +8,7 @@ const organization = {
   logo: `${SITE}/icon`,
   email: "equipo@pyxis-latam.cl",
   description:
-    "Pyxis hace Tu Parrilla: subes lo que grabaste, te devolvemos los videos editados y los programas en Instagram, Facebook, TikTok, YouTube y Threads desde un solo lugar. También hacemos software a medida para empresas.",
+    "Pyxis hace Tu Parrilla: subes lo que grabaste, te devolvemos los videos editados y los programas en Instagram, Facebook, TikTok, YouTube y Threads desde un solo lugar.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Santiago",
@@ -22,10 +22,17 @@ const organization = {
       sameAs: "https://www.linkedin.com/in/vicentepareja/",
     },
   ],
-  subOrganization: [
-    { "@type": "Organization", name: "Pyxis Labs", parentOrganization: { "@type": "Organization", name: "Pyxis" } },
-    { "@type": "Organization", name: "Pyxis Ventures", parentOrganization: { "@type": "Organization", name: "Pyxis" } },
-  ],
+  owns: {
+    "@type": "WebApplication",
+    name: "Tu Parrilla",
+    url: "https://tu-parrilla.cl",
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Web",
+    offers: [
+      { "@type": "Offer", name: "Gratis", price: 0, priceCurrency: "CLP" },
+      { "@type": "Offer", name: "Maestro Parrillero", price: 34990, priceCurrency: "CLP" },
+    ],
+  },
 };
 
 export function OrganizationJsonLd() {

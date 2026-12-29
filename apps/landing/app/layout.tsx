@@ -22,7 +22,7 @@ const mono = Geist_Mono({
 });
 
 const description =
-  "Pyxis hace Tu Parrilla: subes lo que grabaste, te devolvemos los videos editados y los programas en Instagram, Facebook, TikTok, YouTube y Threads desde un solo lugar. También hacemos software a medida para empresas.";
+  "Pyxis hace Tu Parrilla: subes lo que grabaste, te devolvemos los videos editados y los programas en Instagram, Facebook, TikTok, YouTube y Threads desde un solo lugar.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.pyxis-latam.cl"),

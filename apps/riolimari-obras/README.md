@@ -137,6 +137,9 @@ esta web. Para probarla en local (Expo Go, Supabase local) y para compilarla, mi
 
 ## Producción
 
+**En pausa desde el 2026-12-29.** `vercel.json` publica solo `pausa/404.html`, que responde en cualquier dirección. Para volver a
+publicar la app, borra `vercel.json` y la carpeta `pausa/`.
+
 1. **Vercel:** nuevo proyecto desde `Pyxis-latam/monorepo-pyxis`, Root Directory
    `apps/riolimari-obras`, preset Next.js. Activar "Skip deployments when there are no
    changes to the root directory or its dependencies". Verificar que "Include source files

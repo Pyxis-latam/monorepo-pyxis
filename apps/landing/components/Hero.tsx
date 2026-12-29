@@ -3,11 +3,10 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { PARRILLA_URL } from "@/lib/parrilla";
 import { PyxisCompass } from "./PyxisCompass";
 import { ExternalButton } from "./ui/ExternalButton";
 import { Emphasis } from "./ui/Emphasis";
-
-const PARRILLA_URL = "https://tu-parrilla.cl";
 
 export function Hero() {
   const { t } = useLanguage();
@@ -98,7 +97,7 @@ export function Hero() {
       </motion.div>
 
       <a
-        href="#labs"
+        href="#how"
         aria-label={t.hero.scrollCue}
         className="absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-pyxis-fg/45 transition-colors hover:text-pyxis-accent md:[@media(min-height:880px)]:flex"
       >

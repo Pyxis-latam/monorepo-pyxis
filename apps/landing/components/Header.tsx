@@ -7,7 +7,7 @@ import { LanguageToggle } from "./ui/LanguageToggle";
 import { MailtoButton } from "./ui/MailtoButton";
 import { PyxisCompass } from "./PyxisCompass";
 
-const SECTION_IDS = ["top", "labs", "team"] as const;
+const SECTION_IDS = ["top", "how", "plans", "team"] as const;
 
 export function Header() {
   const { t } = useLanguage();
@@ -23,7 +23,8 @@ export function Header() {
 
   const navItems = [
     { href: "#top", label: t.nav.parrilla },
-    { href: "#labs", label: t.nav.labs },
+    { href: "#how", label: t.nav.how },
+    { href: "#plans", label: t.nav.plans },
     { href: "#team", label: t.nav.team },
   ];
 
