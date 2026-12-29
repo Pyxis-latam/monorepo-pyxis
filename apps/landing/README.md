@@ -1,13 +1,12 @@
 # Pyxis Landing Page (`@pyxis/landing`)
 
 Landing page for Pyxis, the company behind [Tu Parrilla](https://tu-parrilla.cl).
-Tu Parrilla goes first; Pyxis Labs (custom software for companies) is a short
-section below it.
+The page is about that product: how it works, its plans and how to sign up.
 
 ## Page structure
 
 `app/page.tsx` composes, in order: `Header` → `Hero` (Tu Parrilla, with the link
-to its site) → `Labs` (pitch, contact and `LabsCase`) → `Team` → `Footer`. All
+to its site) → `HowItWorks` → `Plans` → `Team` → `Footer`. All
 copy, in Spanish and English, lives in `lib/i18n/dictionary.ts`. The page title
 and description live in `app/layout.tsx`, `app/opengraph-image.tsx` and
 `components/OrganizationJsonLd.tsx`: change them together with the hero.
@@ -73,18 +72,19 @@ small labels. All three load through `next/font/google` in `app/layout.tsx`.
 
 ## Contact
 
-The hero links to Tu Parrilla (`PARRILLA_URL` in `components/Hero.tsx`). The
-header's "Hablemos" and Labs' "Escríbenos" are real `mailto:` links whose plain
+The hero links to Tu Parrilla (`PARRILLA_URL` in `lib/parrilla.ts`). The
+header's "Hablemos" is a real `mailto:` link whose plain
 click opens `components/ContactDialog.tsx` (state in
 `lib/contact/ContactContext.tsx`) with Vicente's Cal.com link (`SCHEDULE_URL` in
 `components/ui/ScheduleButton.tsx`), the address with a Copy button and a Gmail
 compose link, because `mailto:` alone does nothing on machines without a default
 mail client.
 
-## Labs content
+## Plans content
 
-`components/LabsCase.tsx` is the anonymised case note (B2B office-supplies
-distributor). Its copy lives in `lib/i18n/dictionary.ts` under `labs.case`.
+The figures in `t.plans` are the ones Tu Parrilla shows in «Tu plan»
+(https://tu-parrilla.cl/docs/ui/tu-cuenta.md). If they change there, change them
+here and in `components/OrganizationJsonLd.tsx`.
 
 ## Site plumbing
 

@@ -10,7 +10,8 @@ export function Footer() {
 
   const links = [
     { href: "#top", label: t.nav.parrilla },
-    { href: "#labs", label: t.nav.labs },
+    { href: "#how", label: t.nav.how },
+    { href: "#plans", label: t.nav.plans },
     { href: "#team", label: t.nav.team },
   ];
 

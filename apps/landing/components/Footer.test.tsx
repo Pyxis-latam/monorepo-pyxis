@@ -23,7 +23,7 @@ it("renders contact email and current year", () => {
 
 it("links to each section and states where Pyxis is based", () => {
   const { container } = renderFooter();
-  expect(container.querySelector('a[href="#labs"]')).not.toBeNull();
+  expect(container.querySelector('a[href="#plans"]')).not.toBeNull();
   expect(container.querySelector('a[href="#team"]')).not.toBeNull();
   expect(screen.getByText("Santiago, Chile")).toBeInTheDocument();
 });

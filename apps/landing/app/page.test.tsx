@@ -19,15 +19,15 @@ it("renders every section of the landing page", () => {
   expect(screen.getAllByText("PYXIS").length).toBeGreaterThan(0);
   expect(screen.getByTestId("particle-field")).toBeInTheDocument();
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Hacemos Tu Parrilla.");
-  expect(screen.getByText("a medida")).toBeInTheDocument();
-  expect(screen.getByText("Distribuidora B2B de insumos de oficina")).toBeInTheDocument();
+  expect(screen.getByText("Subes lo que grabaste")).toBeInTheDocument();
+  expect(screen.getByText("$34.990")).toBeInTheDocument();
   expect(screen.getByText("Vicente Pareja")).toBeInTheDocument();
 });
 
-it("puts Tu Parrilla before Labs, and Labs before the team", () => {
+it("goes from the product to its use, its plans and the team", () => {
   const { container } = renderHome();
   const ids = Array.from(container.querySelectorAll("main section[id]")).map((s) => s.id);
-  expect(ids).toEqual(["top", "labs", "team"]);
+  expect(ids).toEqual(["top", "how", "plans", "team"]);
 });
 
 it("switches the whole page to English when the language toggle is clicked", async () => {
@@ -37,16 +37,24 @@ it("switches the whole page to English when the language toggle is clicked", asy
   await user.click(screen.getAllByRole("button", { name: /toggle language/i })[0]);
 
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("We make Tu Parrilla.");
-  expect(screen.getByText("Currently by invitation only.")).toBeInTheDocument();
-  expect(screen.getByText("B2B office-supplies distributor")).toBeInTheDocument();
+  expect(screen.getByText(/Start for free/)).toBeInTheDocument();
+  expect(screen.getByText("CLP 34,990")).toBeInTheDocument();
 });
 
 it("wires every header nav link to a real section id on the page", () => {
   const { container } = renderHome();
-  for (const href of ["#top", "#labs", "#team"]) {
+  for (const href of ["#top", "#how", "#plans", "#team"]) {
     expect(container.querySelector(`header nav a[href="${href}"]`)).not.toBeNull();
     expect(container.querySelector(href)).not.toBeNull();
   }
+});
+
+it("does not offer custom software or consulting, in either language", async () => {
+  const user = userEvent.setup();
+  const { container } = renderHome();
+  expect(container).not.toHaveTextContent(/labs|a medida|distribuidora|consultor/i);
+  await user.click(screen.getAllByRole("button", { name: /toggle language/i })[0]);
+  expect(container).not.toHaveTextContent(/labs|custom software|distributor|consult/i);
 });
 
 it("no longer mentions Hermes, in either language", async () => {
