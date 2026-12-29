@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "echo 'En pausa: se publica solo pausa/404.html'",
+  "outputDirectory": "pausa"
+}
